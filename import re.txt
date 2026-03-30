@@ -1,0 +1,32 @@
+import re
+
+def extract_emails_from_file(file_path):
+    # Regular expression pattern for matching email addresses
+    email_pattern = r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'
+    
+    try:
+        with open(file_path, 'r', encoding='utf-8') as file:
+            content = file.read()
+            
+        # Find all email addresses in the file
+        emails = re.findall(email_pattern, content)
+        
+        return emails
+
+    except FileNotFoundError:
+        print("Error: File not found.")
+        return []
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        return []
+
+if __name__ == "__main__":
+    file_path = input("Enter the path to the text file: ")
+    emails = extract_emails_from_file(file_path)
+    
+    if emails:
+        print("\nEmail addresses found:")
+        for email in emails:
+            print(email)
+    else:
+        print("No email addresses found.")

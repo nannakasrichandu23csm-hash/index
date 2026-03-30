@@ -1,0 +1,341 @@
+Perfect 👍 — I’ll expand **THEORY for each experiment** (exam-level, 6–10 lines each, easy to write and score high).
+
+---
+
+# **1. DevOps Concept**
+
+## **AIM**
+
+To study the concept of DevOps and tools used in software development lifecycle.
+
+## **THEORY**
+
+DevOps is a modern software development approach that integrates Development (Dev) and Operations (Ops) to improve collaboration, efficiency, and automation. In traditional models like Waterfall, development and operations teams work separately, leading to delays and errors. DevOps removes this gap by promoting continuous integration (CI) and continuous delivery (CD).
+
+It focuses on automation of processes such as building, testing, deployment, and monitoring. DevOps lifecycle includes Plan, Code, Build, Test, Deploy, and Monitor phases. Tools like Git (version control), Jenkins (CI/CD), Docker (containerization), and Ansible (configuration management) are widely used.
+
+The main advantages of DevOps are faster delivery, improved software quality, reduced failures, and continuous feedback.
+
+## **PROCEDURE**
+
+1. Study DevOps lifecycle
+2. Identify tools used in each phase
+3. Understand CI/CD process
+4. Analyze benefits
+
+## **CODE**
+
+(No code required)
+
+---
+
+# **2. Nginx using Chef**
+
+## **AIM**
+
+To install and configure Nginx using Chef.
+
+## **THEORY**
+
+Chef is a configuration management tool used to automate infrastructure and application deployment. It follows Infrastructure as Code (IaC), where configurations are written in Ruby-based scripts called recipes. These recipes are grouped into cookbooks.
+
+Chef architecture consists of Chef Server, Chef Workstation, and Chef Client (nodes). The workstation is used to create configurations, which are stored on the server and applied to nodes. Chef ensures that systems maintain a desired state automatically.
+
+Using Chef, repetitive tasks like installing software, starting services, and configuring servers can be automated efficiently. It reduces manual effort and ensures consistency across multiple systems.
+
+## **PROCEDURE**
+
+1. Install Chef workstation
+2. Create repository
+3. Create cookbook
+4. Write recipe
+5. Apply configuration
+
+## **CODE**
+
+```ruby
+package 'nginx' do
+  action :install
+end
+
+service 'nginx' do
+  action [:start, :enable]
+end
+```
+
+---
+
+# **3. Jenkins Setup**
+
+## **AIM**
+
+To install and configure Jenkins for building Java applications.
+
+## **THEORY**
+
+Jenkins is an open-source automation tool used for Continuous Integration (CI) and Continuous Deployment (CD). It helps automate building, testing, and deploying applications. Jenkins is written in Java and runs on a web server.
+
+It integrates with tools like Git, Maven, and Docker. Whenever a developer pushes code to a repository, Jenkins automatically pulls the code, builds it, runs tests, and deploys it. This process reduces manual effort and ensures early detection of errors.
+
+Jenkins supports pipelines, plugins, and automation workflows, making it a powerful DevOps tool. It improves software quality and speeds up delivery.
+
+## **PROCEDURE**
+
+1. Install Java
+2. Install Jenkins
+3. Start service
+4. Access in browser
+5. Configure job
+
+## **CODE**
+
+```bash
+sudo apt install openjdk-17-jdk -y
+sudo apt install jenkins -y
+sudo systemctl start jenkins
+```
+
+---
+
+# **4. Nginx using Puppet**
+
+## **AIM**
+
+To install and configure Nginx using Puppet.
+
+## **THEORY**
+
+Puppet is a configuration management tool that automates the deployment and management of servers. It follows Infrastructure as Code (IaC) and uses a declarative language to define system configurations.
+
+Puppet uses a master-agent architecture where the Puppet Master controls configurations and agents apply them on nodes. Configuration files are called manifests. Puppet ensures that the system always stays in the desired state.
+
+It is widely used for managing large-scale infrastructures, reducing manual errors, and maintaining consistency across multiple systems.
+
+## **PROCEDURE**
+
+1. Install Puppet
+2. Create manifest file
+3. Define configuration
+4. Apply manifest
+
+## **CODE**
+
+```puppet
+package { 'nginx':
+  ensure => installed,
+}
+
+service { 'nginx':
+  ensure => running,
+  enable => true,
+}
+```
+
+---
+
+# **5. Version Control using Git**
+
+## **AIM**
+
+To perform version control using Git.
+
+## **THEORY**
+
+Git is a distributed version control system used to track changes in source code. It allows multiple developers to work on a project simultaneously without conflicts. Git maintains a history of all changes, enabling rollback to previous versions.
+
+It supports branching and merging, which helps in developing features independently and combining them later. Git works both online and offline, making it flexible and efficient.
+
+It is widely used in DevOps for collaboration, version tracking, and code management through platforms like GitHub.
+
+## **PROCEDURE**
+
+1. Initialize repository
+2. Add files
+3. Commit changes
+4. Push to remote
+
+## **CODE**
+
+```bash
+git init
+git add .
+git commit -m "initial commit"
+git push origin main
+```
+
+---
+
+# **6. Docker Installation & Containers**
+
+## **AIM**
+
+To install Docker and create containers of different OS images.
+
+## **THEORY**
+
+Docker is a containerization platform used to develop, ship, and run applications. It packages applications along with their dependencies into containers. These containers are lightweight, portable, and run consistently across different environments.
+
+Unlike virtual machines, Docker containers share the host OS kernel, making them faster and more efficient. Docker images are used to create containers, and they can be pulled from Docker Hub.
+
+Docker simplifies deployment, improves scalability, and ensures consistency in development and production environments.
+
+## **PROCEDURE**
+
+1. Install Docker
+2. Start service
+3. Pull images
+4. Run containers
+
+## **CODE**
+
+```bash
+sudo apt install docker.io -y
+docker pull ubuntu
+docker pull centos
+docker pull alpine
+docker run -it ubuntu
+```
+
+---
+
+# **7. Java Application using Docker**
+
+## **AIM**
+
+To build, deploy and manage Java application using Docker.
+
+## **THEORY**
+
+Docker allows Java applications to be packaged into containers using Dockerfile. A Dockerfile defines the environment required to run the application, including OS, dependencies, and commands.
+
+The Java application is first compiled into a .jar file and then included in the Docker image. Once the image is built, containers can be created and deployed easily.
+
+This ensures that the application runs consistently across all environments. Docker also supports container management, scaling, and easy deployment.
+
+## **PROCEDURE**
+
+1. Create Java application
+2. Generate .jar file
+3. Create Dockerfile
+4. Build image
+5. Run container
+
+## **CODE**
+
+```dockerfile
+FROM openjdk:17
+COPY target/app.jar app.jar
+CMD ["java", "-jar", "app.jar"]
+```
+
+---
+
+# **8. Nginx using Ansible**
+
+## **AIM**
+
+To install and configure Nginx on multiple servers using Ansible.
+
+## **THEORY**
+
+Ansible is an open-source configuration management tool that automates tasks like software installation and server configuration. It is agentless, meaning no software is required on target machines.
+
+Ansible uses YAML-based playbooks to define tasks. It communicates with nodes using SSH and executes commands remotely. It ensures idempotency, meaning repeated execution does not change the system unnecessarily.
+
+Ansible is simple, efficient, and widely used for managing multiple servers.
+
+## **PROCEDURE**
+
+1. Install Ansible
+2. Configure inventory
+3. Write playbook
+4. Execute playbook
+
+## **CODE**
+
+```yaml
+- hosts: all
+  become: yes
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+```
+
+---
+
+# **9. Nginx using SaltStack**
+
+## **AIM**
+
+To install and configure Nginx using SaltStack.
+
+## **THEORY**
+
+SaltStack is a configuration management and automation tool that uses a master-minion architecture. The master controls and sends instructions, while minions execute tasks.
+
+SaltStack uses YAML-based state files to define system configurations. It supports parallel execution, making it faster than many tools. It also provides remote execution and scalability.
+
+SaltStack is used for infrastructure automation, application deployment, and configuration management.
+
+## **PROCEDURE**
+
+1. Install master and minion
+2. Configure connection
+3. Create state file
+4. Apply configuration
+
+## **CODE**
+
+```yaml
+nginx:
+  pkg.installed: []
+  service.running:
+    - enable: True
+```
+
+---
+
+# **10. Deploy Frontend Application in Nginx**
+
+## **AIM**
+
+To deploy frontend application in Nginx server.
+
+## **THEORY**
+
+Nginx is a high-performance web server used to serve static content like HTML, CSS, and JavaScript files. It is widely used for hosting frontend applications due to its speed and efficiency.
+
+Frontend applications are placed in the Nginx root directory (/var/www/html), and Nginx serves them to users through HTTP requests. It can also act as a reverse proxy and load balancer.
+
+Deploying frontend applications using Nginx ensures fast loading, scalability, and reliability.
+
+## **PROCEDURE**
+
+1. Install Nginx
+2. Copy frontend files
+3. Restart server
+4. Access in browser
+
+## **CODE**
+
+```bash
+sudo apt install nginx -y
+cp -r * /var/www/html/
+sudo systemctl restart nginx
+```
+
+---
+
+# ✅ FINAL EXAM TIP
+
+* Write **THEORY = 6–8 lines (important keywords)**
+* Use words like: *automation, CI/CD, containerization, IaC*
+* Even if not exact → write confidently 👍
+
+---
+
+If you want, I can make:
+🔥 **Super short 1-day revision notes (very important)**
+🔥 **Expected viva questions + answers (100% useful)**

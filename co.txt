@@ -1,0 +1,242 @@
+Got it 👍 — here are ALL CODES from scratch (step-by-step commands) for each experiment. You can directly write in exam or lab record.
+________________________________________
+1. DevOps Concept
+CODE
+(No practical code – only concept)
+________________________________________
+2. Install & Configure Nginx using Chef
+CODE (Full Setup)
+# Install Chef Workstation
+wget https://packages.chef.io/files/stable/chef-workstation/latest/ubuntu/20.04/chef-workstation.deb
+sudo dpkg -i chef-workstation.deb
+
+# Verify
+chef --version
+
+# Create Repo
+chef generate repo chef-repo
+cd chef-repo
+
+# Create Cookbook
+chef generate cookbook nginx_cookbook
+cd nginx_cookbook
+# Create Recipe
+nano recipes/default.rb
+package 'nginx' do
+  action :install
+end
+
+service 'nginx' do
+  action [:start, :enable]
+end
+# Apply Recipe
+sudo chef-client --local-mode --runlist 'recipe[nginx_cookbook]'
+
+# Verify
+systemctl status nginx
+________________________________________
+3. Install & Configure Jenkins
+CODE (Full Setup)
+# Update system
+sudo apt update
+
+# Install Java
+sudo apt install openjdk-17-jdk -y
+
+# Verify Java
+java -version
+# Add Jenkins key & repo
+wget -q -O - https://pkg.jenkins.io/debian/jenkins.io.key | sudo tee \
+/usr/share/keyrings/jenkins-keyring.asc > /dev/null
+
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+https://pkg.jenkins.io/debian binary/ | sudo tee \
+/etc/apt/sources.list.d/jenkins.list > /dev/null
+
+# Install Jenkins
+sudo apt update
+sudo apt install jenkins -y
+# Start Jenkins
+sudo systemctl start jenkins
+sudo systemctl enable jenkins
+
+# Get password
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+________________________________________
+4. Install Nginx using Puppet (2 Servers)
+CODE
+# Install Puppet
+sudo apt update
+sudo apt install puppet -y
+
+# Verify
+puppet --version
+# Create manifest
+nano nginx.pp
+package { 'nginx':
+  ensure => installed,
+}
+
+service { 'nginx':
+  ensure => running,
+  enable => true,
+}
+# Apply
+sudo puppet apply nginx.pp
+
+# Verify
+systemctl status nginx
+________________________________________
+5. Version Control using Git
+CODE
+# Install Git
+sudo apt install git -y
+
+# Configure user
+git config --global user.name "yourname"
+git config --global user.email "youremail@gmail.com"
+# Create repo
+mkdir project
+cd project
+git init
+# Add files
+touch file.txt
+git add .
+
+# Commit
+git commit -m "Initial commit"
+# Connect to GitHub
+git remote add origin https://github.com/user/repo.git
+git push -u origin main
+________________________________________
+6. Install Docker & Create Containers (3 OS)
+CODE
+# Install Docker
+sudo apt update
+sudo apt install docker.io -y
+
+# Start Docker
+sudo systemctl start docker
+sudo systemctl enable docker
+# Run without sudo
+sudo usermod -aG docker $USER
+newgrp docker
+# Pull OS Images
+docker pull ubuntu
+docker pull centos
+docker pull alpine
+# Run Containers
+docker run -it ubuntu
+docker run -it centos
+docker run -it alpine
+________________________________________
+7. Build, Deploy Java App using Docker
+CODE
+# Install Maven
+sudo apt install maven -y
+
+# Build project
+mvn clean package
+# Create Dockerfile
+nano Dockerfile
+FROM openjdk:17
+WORKDIR /app
+COPY target/app.jar app.jar
+CMD ["java", "-jar", "app.jar"]
+# Build Image
+docker build -t myapp .
+
+# Run Container
+docker run -d -p 8080:8080 myapp
+# Check running containers
+docker ps
+________________________________________
+8. Install Nginx using Ansible (2 Servers)
+CODE
+# Install Ansible
+sudo apt update
+sudo apt install ansible -y
+# Configure inventory
+sudo nano /etc/ansible/hosts
+server1
+server2
+# Test connection
+ansible all -m ping
+# Create playbook
+nano playbook.yml
+- hosts: all
+  become: yes
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Start nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+# Run playbook
+ansible-playbook playbook.yml
+________________________________________
+9. Install Nginx using SaltStack (2 Servers)
+CODE
+# Install on Master
+sudo apt update
+sudo apt install salt-master -y
+# Install on Minion
+sudo apt install salt-minion -y
+# Configure Minion
+sudo nano /etc/salt/minion
+master: <master-ip>
+# Restart services
+sudo systemctl restart salt-minion
+sudo systemctl start salt-master
+# Accept key
+sudo salt-key -A
+
+# Test
+sudo salt '*' test.ping
+# Create state file
+sudo nano /srv/salt/nginx.sls
+nginx:
+  pkg.installed: []
+  service.running:
+    - enable: True
+# Apply
+sudo salt '*' state.apply nginx
+________________________________________
+10. Deploy Frontend App in Nginx
+CODE
+# Install Nginx
+sudo apt update
+sudo apt install nginx -y
+# Start Nginx
+sudo systemctl start nginx
+sudo systemctl enable nginx
+# Go to web directory
+cd /var/www/html
+
+# Remove default files
+sudo rm index.nginx-debian.html
+
+# Copy frontend files
+sudo cp -r /home/ubuntu/project/* /var/www/html/
+# Restart Nginx
+sudo systemctl restart nginx
+# Check status
+systemctl status nginx
+________________________________________
+✅ FINAL TIP (VERY IMPORTANT FOR EXAM)
+👉 Write commands in blocks (step-wise)
+👉 Don’t worry if small syntax mistake
+👉 Write keywords like:
+•	install
+•	start service
+•	verify
+________________________________________
+If you want, I can next give:
+🔥 FULL record PDF (ready to print)
+🔥 Important viva questions (very helpful tomorrow)
+

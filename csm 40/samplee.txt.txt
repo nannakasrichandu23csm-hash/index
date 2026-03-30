@@ -1,0 +1,4 @@
+Contact us at support@gmail.com
+Send mail to admin123@yahoo.com
+You can also reach test.user@company.org
+Invalid email: user@com
